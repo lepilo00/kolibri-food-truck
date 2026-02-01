@@ -1,0 +1,119 @@
+.cenik {
+  padding: 4rem 2rem;
+  background: #f8f9fa;
+}
+
+.cenik h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: #2d5016;
+}
+
+.paketi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.paket {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  position: relative;
+  transition: transform 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.paket:hover {
+  transform: translateY(-5px);
+}
+
+.paket.priljubljen {
+  border: 3px solid #4a7c23;
+}
+
+.badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #4a7c23;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.paket h3 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.cena {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.znesek {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2d5016;
+}
+
+.enota {
+  display: block;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.opis {
+  text-align: center;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.vkljuceno {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 2rem;
+  flex-grow: 1;
+}
+
+.vkljuceno li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.vkljuceno li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: #4a7c23;
+  font-weight: bold;
+}
+
+.paket .btn {
+  display: block;
+  text-align: center;
+  background: #4a7c23;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s;
+  margin-top: auto;
+}
+
+.paket .btn:hover {
+  background: #2d5016;
+}
