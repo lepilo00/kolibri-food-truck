@@ -15,7 +15,7 @@ function Footer() {
           <a href="#kontakt">Kontakt</a>
         </div>
         <div className="footer-contact">
-          <a href="tel:040333111">040 333 111</a>
+          <a href="tel:040811360">040 811 360</a>
         </div>
       </div>
       <div className="footer-bottom">

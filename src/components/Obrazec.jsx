@@ -96,7 +96,7 @@ function Obrazec() {
         <div className="kontakt-info">
           <h3>Kontaktirajte nas</h3>
           <p>Za hitra vprasanja nas lahko pokličete:</p>
-          <a href="tel:040333111" className="phone-link">040 333 111</a>
+          <a href="tel:040811360" className="phone-link">040 811 360</a>
           <p className="delovni-cas">Dosegljivi: Pon - Pet, 9:00 - 17:00</p>
         </div>
       </div>
