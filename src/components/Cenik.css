@@ -1,67 +1,86 @@
 .cenik {
-  padding: 4rem 2rem;
-  background: #f8f9fa;
+  padding: 5rem 2rem;
+  background: var(--bg-light);
+  overflow: hidden;
 }
 
 .cenik h2 {
   text-align: center;
   font-size: 2.5rem;
   margin-bottom: 1rem;
-  color: #2d5016;
+  color: var(--primary-dark);
+  animation: fadeInUp 0.6s ease-out;
 }
 
 .cenik-intro {
   text-align: center;
-  color: #666;
+  color: var(--text-muted);
   font-size: 1.1rem;
   max-width: 600px;
   margin: 0 auto 3rem auto;
+  animation: fadeInUp 0.6s ease-out 0.1s both;
 }
 
 .paketi {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
   max-width: 1200px;
   margin: 0 auto;
 }
 
 .paket {
-  background: white;
-  border-radius: 12px;
+  background: var(--white);
+  border-radius: 16px;
   padding: 2rem;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px var(--shadow);
   position: relative;
-  transition: transform 0.3s;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   display: flex;
   flex-direction: column;
+  animation: fadeInUp 0.6s ease-out both;
 }
 
+.paket:nth-child(1) { animation-delay: 0.2s; }
+.paket:nth-child(2) { animation-delay: 0.3s; }
+.paket:nth-child(3) { animation-delay: 0.4s; }
+
 .paket:hover {
-  transform: translateY(-5px);
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 12px 40px var(--shadow-hover);
 }
 
 .paket.priljubljen {
-  border: 3px solid #4a7c23;
+  border: 3px solid var(--primary);
+  transform: scale(1.05);
+  z-index: 2;
+}
+
+.paket.priljubljen:hover {
+  transform: scale(1.07) translateY(-5px);
 }
 
 .badge {
   position: absolute;
-  top: -12px;
+  top: -14px;
   left: 50%;
   transform: translateX(-50%);
-  background: #4a7c23;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
   color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
+  padding: 0.5rem 1.25rem;
+  border-radius: 25px;
   font-size: 0.85rem;
   font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(74, 124, 35, 0.3);
+  animation: pulse 2s ease-in-out infinite;
 }
 
 .paket h3 {
   text-align: center;
-  color: #333;
+  color: var(--text-dark);
   margin-bottom: 1rem;
+  font-size: 1.4rem;
 }
 
 .cena {
@@ -70,21 +89,28 @@
 }
 
 .znesek {
-  font-size: 2.5rem;
+  font-size: 2.8rem;
   font-weight: 700;
-  color: #2d5016;
+  color: var(--primary-dark);
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.paket:hover .znesek {
+  transform: scale(1.1);
 }
 
 .enota {
   display: block;
-  color: #666;
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
 .opis {
   text-align: center;
-  color: #666;
+  color: var(--text-muted);
   margin-bottom: 1.5rem;
+  font-size: 0.95rem;
 }
 
 .vkljuceno {
@@ -95,33 +121,173 @@
 }
 
 .vkljuceno li {
-  padding: 0.5rem 0;
+  padding: 0.6rem 0;
   border-bottom: 1px solid #eee;
-  padding-left: 1.5rem;
+  padding-left: 1.8rem;
   position: relative;
+  transition: all 0.3s ease;
+}
+
+.vkljuceno li:hover {
+  padding-left: 2.2rem;
+  color: var(--primary-dark);
 }
 
 .vkljuceno li::before {
   content: '✓';
   position: absolute;
   left: 0;
-  color: #4a7c23;
+  color: var(--primary);
   font-weight: bold;
+  transition: transform 0.3s ease;
+}
+
+.vkljuceno li:hover::before {
+  transform: scale(1.2);
 }
 
 .paket .btn {
   display: block;
   text-align: center;
-  background: #4a7c23;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
   color: white;
-  padding: 0.75rem 1.5rem;
-  border-radius: 6px;
+  padding: 0.9rem 1.5rem;
+  border-radius: 8px;
   text-decoration: none;
   font-weight: 600;
-  transition: background 0.3s;
+  transition: all 0.3s ease;
   margin-top: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.paket .btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.paket .btn:hover::before {
+  left: 100%;
 }
 
 .paket .btn:hover {
-  background: #2d5016;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 124, 35, 0.4);
+}
+
+/* Large tablet */
+@media (max-width: 1024px) {
+  .paketi {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding: 0 1rem;
+  }
+
+  .paket {
+    padding: 1.5rem;
+  }
+
+  .paket.priljubljen {
+    transform: scale(1.02);
+  }
+
+  .znesek {
+    font-size: 2.2rem;
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .cenik {
+    padding: 4rem 1.5rem;
+  }
+
+  .cenik h2 {
+    font-size: 2rem;
+  }
+
+  .paketi {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+    gap: 2rem;
+  }
+
+  .paket {
+    padding: 2rem;
+  }
+
+  .paket.priljubljen {
+    transform: none;
+    order: -1;
+  }
+
+  .paket.priljubljen:hover {
+    transform: translateY(-10px) scale(1.02);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .cenik {
+    padding: 3rem 1rem;
+  }
+
+  .cenik h2 {
+    font-size: 1.75rem;
+  }
+
+  .cenik-intro {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .paketi {
+    max-width: 100%;
+    gap: 1.5rem;
+  }
+
+  .paket {
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+
+  .paket h3 {
+    font-size: 1.2rem;
+  }
+
+  .znesek {
+    font-size: 2rem;
+  }
+
+  .badge {
+    font-size: 0.75rem;
+    padding: 0.4rem 1rem;
+  }
+
+  .vkljuceno li {
+    font-size: 0.9rem;
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+  }
+
+  .paket .btn {
+    padding: 0.75rem 1.25rem;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 380px) {
+  .cenik h2 {
+    font-size: 1.5rem;
+  }
+
+  .znesek {
+    font-size: 1.8rem;
+  }
 }
