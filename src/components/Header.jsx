@@ -13,7 +13,7 @@ function Header() {
           <a href="#kontakt">Kontakt</a>
         </nav>
         <div className="contact-info">
-          <a href="tel:040333111" className="phone">040 333 111</a>
+          <a href="tel:040811360" className="phone">040 811 360</a>
         </div>
       </div>
     </header>
